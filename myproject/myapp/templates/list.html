@@ -1,0 +1,15 @@
+{% load static %}
+{%include 'menu.html'%}
+<h1>List Page</h1>      
+{% for movie in movie_list %}
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+    <h2>{{ movie.title }}</h2>
+    {% if movie.poster %}
+        <img src="{{ movie.poster.url }}" alt="{{ movie.title }} poster" style="max-width: 200px; height: auto;">
+    {% endif %}
+    <p>{{ movie.description }}</p>
+    <p><strong>Year:</strong> {{ movie.year }}</p>
+    <a href="{% url 'edit_movie' movie.id %}">Edit</a> | 
+    <a href="{% url 'delete_movie' movie.id %}">Delete</a>
+</div>
+{% endfor %}
